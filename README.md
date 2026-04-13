@@ -204,3 +204,23 @@ docs/
 ## License
 
 MIT
+
+---
+
+## Annotated source docs
+
+Each core Python file has a companion `.md` file that explains it line by line — what the code does, why it's written that way, and how changing key values affects model quality or training behaviour. Written for people who know basic Python but are new to machine learning.
+
+If you want to understand how a tiny LLM is built from scratch, read them in pipeline order:
+
+| File | Covers |
+|---|---|
+| [`guppylm/config.md`](guppylm/config.md) | Every hyperparameter, what it controls, and what happens when you raise or lower it |
+| [`guppylm/model.md`](guppylm/model.md) | The transformer architecture — attention, feedforward layers, residual connections, weight tying, and how generation works token by token |
+| [`guppylm/dataset.md`](guppylm/dataset.md) | How raw text becomes numbered training pairs, and why `x` and `y` are offset by one position |
+| [`guppylm/generate_data.md`](guppylm/generate_data.md) | How 60K synthetic conversations are assembled from vocabulary pools and sentence templates |
+| [`guppylm/prepare_data.md`](guppylm/prepare_data.md) | What a tokenizer is, why BPE is used, and why Guppy's tokenizer is trained from scratch on fish talk |
+| [`guppylm/train.md`](guppylm/train.md) | The training loop — the learning rate schedule, the six-step gradient update, AMP, and what each checkpoint file contains |
+| [`guppylm/inference.md`](guppylm/inference.md) | How a trained model loads and generates text, how the prompt is formatted, and why each conversation turn is stateless |
+
+`config.md` and `model.md` are the most important starting points. Everything else builds on the concepts introduced there.
